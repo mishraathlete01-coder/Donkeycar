@@ -67,7 +67,7 @@
 # # (deprecated) "PIGPIO_PWM" uses Raspberrys internal PWM
 # # (deprecated) "I2C_SERVO" uses PCA9685 servo controller to control a steering servo and an ESC, as in a standard RC car
 # #
-DRIVE_TRAIN_TYPE = "PWM_STEERING_THROTTLE"
+DRIVE_TRAIN_TYPE = "SERVO_HBRIDGE_3PIN"
 # 
 # #
 # # PWM_STEERING_THROTTLE
@@ -76,28 +76,28 @@ DRIVE_TRAIN_TYPE = "PWM_STEERING_THROTTLE"
 # # Uses a PwmPin for steering (servo) and a second PwmPin for throttle (ESC)
 # # Base PWM Frequence is presumed to be 60hz; use PWM_xxxx_SCALE to adjust pulse with for non-standard PWM frequencies
 # #
-PWM_STEERING_THROTTLE = {
-     "PWM_STEERING_PIN": "PCA9685.1:40.0",   # PWM output pin for steering servo
-     "PWM_STEERING_SCALE": 1.0,              # used to compensate for PWM frequency differents from 60hz; NOT for adjusting steering range
-     "PWM_STEERING_INVERTED": False,         # True if hardware requires an inverted PWM pulse
-     "PWM_THROTTLE_PIN": "PCA9685.1:40.1",   # PWM output pin for ESC
-     "PWM_THROTTLE_SCALE": 1.0,              # used to compensate for PWM frequence differences from 60hz; NOT for increasing/limiting speed
-     "PWM_THROTTLE_INVERTED": False,         # True if hardware requires an inverted PWM pulse
-     "STEERING_LEFT_PWM": 460,               #pwm value for full left steering
-     "STEERING_RIGHT_PWM": 290,              #pwm value for full right steering
-     "THROTTLE_FORWARD_PWM": 500,            #pwm value for max forward throttle
-     "THROTTLE_STOPPED_PWM": 370,            #pwm value for no movement
-     "THROTTLE_REVERSE_PWM": 220,            #pwm value for max reverse throttle
-}
+# #PWM_STEERING_THROTTLE = {
+#     "PWM_STEERING_PIN": "PCA9685.1:40.0",   # PWM output pin for steering servo
+#     "PWM_STEERING_SCALE": 1.0,              # used to compensate for PWM frequency differents from 60hz; NOT for adjusting steering range
+#     "PWM_STEERING_INVERTED": False,         # True if hardware requires an inverted PWM pulse
+#     "PWM_THROTTLE_PIN": "PCA9685.1:40.1",   # PWM output pin for ESC
+#     "PWM_THROTTLE_SCALE": 1.0,              # used to compensate for PWM frequence differences from 60hz; NOT for increasing/limiting speed
+#     "PWM_THROTTLE_INVERTED": False,         # True if hardware requires an inverted PWM pulse
+#     "STEERING_LEFT_PWM": 460,               #pwm value for full left steering
+#     "STEERING_RIGHT_PWM": 290,              #pwm value for full right steering
+#     "THROTTLE_FORWARD_PWM": 500,            #pwm value for max forward throttle
+#     "THROTTLE_STOPPED_PWM": 370,            #pwm value for no movement
+#     "THROTTLE_REVERSE_PWM": 220,            #pwm value for max reverse throttle
+#}
 # 
 # #
 # # I2C_SERVO (deprecated in favor of PWM_STEERING_THROTTLE)
 # #
-STEERING_CHANNEL = 1            #(deprecated) channel on the 9685 pwm board 0-15
-STEERING_PWM_INVERTED= False
-PWM_STEERING_SERVO = "PCA9685"
-PCA9685_I2C_ADDRESS= 0x40
-STEERING_LEFT_PWM = 460         #pwm value for full left steering
+#STEERING_CHANNEL = 1            #(deprecated) channel on the 9685 pwm board 0-15
+#STEERING_PWM_INVERTED= False
+#PWM_STEERING_SERVO = "PCA9685"
+#PCA9685_I2C_ADDRESS= 0x40
+#STEERING_LEFT_PWM = 460         #pwm value for full left steering
 # STEERING_RIGHT_PWM = 290        #pwm value for full right steering
 # THROTTLE_CHANNEL = 0            #(deprecated) channel on the 9685 pwm board 0-15
 # THROTTLE_FORWARD_PWM = 500      #pwm value for max forward throttle
@@ -188,16 +188,16 @@ STEERING_LEFT_PWM = 460         #pwm value for full left steering
 # # - RPI_GPIO, PIGPIO and PCA9685 can be mixed arbitrarily,
 # #   although it is discouraged to mix RPI_GPIO and PIGPIO.
 # #
-# SERVO_HBRIDGE_3PIN = {
-#     "FWD_PIN": "RPI_GPIO.BOARD.18",   # ttl pin, high enables motor forward
-#     "BWD_PIN": "RPI_GPIO.BOARD.16",   # ttl pin, high enables motor reverse
-#     "DUTY_PIN": "RPI_GPIO.BOARD.35",  # provides duty cycle to motor
-#     "PWM_STEERING_PIN": "RPI_GPIO.BOARD.33",   # provides servo pulse to steering servo
-#     "PWM_STEERING_SCALE": 1.0,        # used to compensate for PWM frequency differents from 60hz; NOT for adjusting steering range
-#     "PWM_STEERING_INVERTED": False,   # True if hardware requires an inverted PWM pulse
-#     "STEERING_LEFT_PWM": 460,         # pwm value for full left steering (use `donkey calibrate` to measure value for your car)
-#     "STEERING_RIGHT_PWM": 290,        # pwm value for full right steering (use `donkey calibrate` to measure value for your car)
-# }
+SERVO_HBRIDGE_3PIN = {
+     "FWD_PIN": "RPI_GPIO.BCM.23",   # ttl pin, high enables motor forward
+     "BWD_PIN": "RPI_GPIO.BCM.24",   # ttl pin, high enables motor reverse
+     "DUTY_PIN": "RPI_GPIO.BCM.18",  # provides duty cycle to motor
+     "PWM_STEERING_PIN": "PCA9685.1:40.0",   # provides servo pulse to steering servo
+     "PWM_STEERING_SCALE": 1.0,        # used to compensate for PWM frequency differents from 60hz; NOT for adjusting steering range
+     "PWM_STEERING_INVERTED": False,   # True if hardware requires an inverted PWM pulse
+     "STEERING_LEFT_PWM": 300,         # pwm value for full left steering (use `donkey calibrate` to measure value for your car)
+     "STEERING_RIGHT_PWM": 600,        # pwm value for full right steering (use `donkey calibrate` to measure value for your car)
+ }
 # 
 # #
 # # DRIVETRAIN_TYPE == "SERVO_HBRIDGE_PWM" (deprecated in favor of SERVO_HBRIDGE_2PIN)
@@ -635,7 +635,50 @@ STEERING_LEFT_PWM = 460         #pwm value for full left steering
 # TELEMETRY_LOGGING_FORMAT = '%(message)s'  # (Python logging format - https://docs.python.org/3/library/logging.html#formatter-objects
 # TELEMETRY_DEFAULT_INPUTS = 'pilot/angle,pilot/throttle,recording'
 # TELEMETRY_DEFAULT_TYPES = 'float,float'
-# 
+# configure which part is used as the autopilot - change to use your own autopilot
+CV_CONTROLLER_MODULE = "donkeycar.parts.line_follower"
+CV_CONTROLLER_CLASS = "LineFollower"
+CV_CONTROLLER_INPUTS = ['cam/image_array']
+CV_CONTROLLER_OUTPUTS = ['pilot/steering', 'pilot/throttle', 'cv/image_array']
+CV_CONTROLLER_CONDITION = "run_pilot"
+
+# LineFollower - line color and detection area
+IMAGE_W = 160
+SCAN_Y = 100          # num pixels from the top to start horiz scan
+SCAN_HEIGHT = 60      # num pixels high to grab from horiz scan
+COLOR_THRESHOLD_LOW  = (0, 50, 50)    # HSV dark yellow (opencv HSV hue value is 0..179, saturation and value are both 0..255)
+COLOR_THRESHOLD_HIGH = (50, 255, 255) # HSV light yellow (opencv HSV hue value is 0..179, saturation and value are both 0..255)
+
+# LineFollower - target (expected) line position and detection thresholds
+TARGET_PIXEL = None   # In not None, then this is the expected horizontal position in pixels of the yellow line.
+                      # If None, then detect the position yellow line at startup;
+                      # so this assumes you have positioned the car prior to starting.
+TARGET_THRESHOLD = 10 # number of pixels from TARGET_PIXEL that vehicle must be pointing
+                      # before a steering change will be made; this prevents algorithm
+                      # from being too twitchy when it is on or near the line.
+CONFIDENCE_THRESHOLD = (1 / IMAGE_W) / 3  # The fraction of total sampled pixels that must be yellow in the sample slice.
+                                          # The sample slice will have SCAN_HEIGHT pixels and the total number
+                                          # of sampled pixels is IMAGE_W x SCAN_HEIGHT, so if you want to make sure
+                                          # that all the pixels in the sample slice are yellow, then the confidence
+                                          # threshold should be SCAN_HEIGHT / (IMAGE_W x SCAN_HEIGHT) or (1 / IMAGE_W).
+                                          # If you keep getting `No line detected` logs in the console then you
+                                          # may want to lower the threshold.
+
+# LineFollower - throttle step controller; increase throttle on straights, descrease on turns
+THROTTLE_MAX = 0.4    # maximum throttle value the controller will produce
+THROTTLE_MIN = 0.2   # minimum throttle value the controller will produce
+THROTTLE_INITIAL = THROTTLE_MIN  # initial throttle value
+THROTTLE_STEP = 0.05  # how much to change throttle when off the line
+
+# These three PID constants are crucial to the way the car drives. If you are tuning them
+# start by setting the others zero and focus on first Kp, then Kd, and then Ki.
+PID_P = -0.01         # proportional mult for PID path follower
+PID_I = 0.000         # integral mult for PID path follower
+PID_D = -0.0001       # differential mult for PID path follower
+
+OVERLAY_IMAGE = True  # True to draw computer vision overlay on camera image in web ui
+                      # NOTE: this does not affect what is saved to the data
+
 # # PERF MONITOR
 # HAVE_PERFMON = False
 # 
